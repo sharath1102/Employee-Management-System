@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}EMS Portfolio Project{% endblock %}
+{% block content %}
+<section class="hero-panel">
+    <div>
+        <p class="text-uppercase text-primary fw-semibold mb-2">Flask + MySQL + REST APIs</p>
+        <h1 class="display-5 fw-bold">Employee Management System</h1>
+        <p class="lead text-secondary">
+            A portfolio-ready HR operations app with secure authentication, employee CRUD,
+            dashboard analytics, audit logging, REST APIs, validation, and tests.
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('auth.register') }}">Create Account</a>
+        </div>
+    </div>
+</section>
+
+<section class="row g-3 mt-4">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2>Role Security</h2>
+            <p>Admin-only mutations, hashed passwords, session management, CSRF protection, and reusable decorators.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2>REST APIs</h2>
+            <p>Documented JSON endpoints for authentication, employees, search, filters, pagination, and dashboard stats.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2>Interview Ready</h2>
+            <p>Clean service layer, normalized schema, audit trail, test coverage, and resume-ready architecture notes.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

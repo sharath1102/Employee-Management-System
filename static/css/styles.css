@@ -1,0 +1,68 @@
+:root {
+    --surface: #ffffff;
+    --line: #d9e2ec;
+    --soft: #f5f8fb;
+}
+
+body {
+    background: var(--soft);
+}
+
+.hero-panel {
+    display: grid;
+    min-height: 360px;
+    align-items: center;
+    padding: 3rem;
+    background: linear-gradient(135deg, #ffffff 0%, #eaf3ff 100%);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.feature-card,
+.panel,
+.auth-card,
+.metric {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+}
+
+.feature-card {
+    height: 100%;
+    padding: 1.25rem;
+}
+
+.feature-card h2 {
+    font-size: 1.1rem;
+}
+
+.panel {
+    padding: 1.25rem;
+}
+
+.auth-card {
+    max-width: 440px;
+    padding: 1.5rem;
+}
+
+.metric {
+    padding: 1.25rem;
+}
+
+.metric span {
+    display: block;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.metric strong {
+    display: block;
+    font-size: 1.8rem;
+}
+
+@media (max-width: 576px) {
+    .hero-panel {
+        padding: 1.5rem;
+    }
+}

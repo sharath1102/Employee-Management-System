@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Dashboard</h1>
+        <p class="text-secondary mb-0">Operational view of employee distribution and compensation.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3"><div class="metric"><span>Total</span><strong>{{ stats.total_employees }}</strong></div></div>
+    <div class="col-md-3"><div class="metric"><span>Active</span><strong>{{ stats.active_employees }}</strong></div></div>
+    <div class="col-md-3"><div class="metric"><span>Inactive</span><strong>{{ stats.inactive_employees }}</strong></div></div>
+    <div class="col-md-3"><div class="metric"><span>Avg Salary</span><strong>${{ "%.2f"|format(stats.average_salary) }}</strong></div></div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-5">
+        <div class="panel">
+            <h2 class="h5">Highest Salary Employee</h2>
+            {% if stats.highest_salary_employee %}
+                <p class="mb-1 fw-semibold">{{ stats.highest_salary_employee.full_name }}</p>
+                <p class="mb-0 text-secondary">{{ stats.highest_salary_employee.department }} - ${{ "%.2f"|format(stats.highest_salary_employee.salary) }}</p>
+            {% else %}
+                <p class="text-secondary mb-0">No employee data available.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="panel">
+            <h2 class="h5">Department-wise Statistics</h2>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Department</th><th>Employees</th><th>Average Salary</th><th>Total Salary</th></tr></thead>
+                    <tbody>
+                    {% for row in stats.department_statistics %}
+                        <tr>
+                            <td>{{ row.department }}</td>
+                            <td>{{ row.employee_count }}</td>
+                            <td>${{ "%.2f"|format(row.average_salary) }}</td>
+                            <td>${{ "%.2f"|format(row.total_salary) }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-secondary">No departments yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
